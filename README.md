@@ -21,8 +21,8 @@ The server is authoritative. Operative clients never receive unrevealed card ide
 Requires Node.js 20 or newer.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open [http://127.0.0.1:5174](http://127.0.0.1:5174). The client proxies Socket.IO to the server on port 3011. Set `PORT` if 3011 is already in use, and point the Vite proxy at the same port.
@@ -30,12 +30,12 @@ Open [http://127.0.0.1:5174](http://127.0.0.1:5174). The client proxies Socket.I
 The Vite dev server prints a network URL when you want to open the client from another device. The game server stays on this machine and is reached through the client proxy.
 
 ```bash
-npm test
-npm run build
-npm start
+pnpm test
+pnpm run build
+pnpm start
 ```
 
-`npm start` serves the built client from the same process as the game server when `client/dist` exists.
+`pnpm start` serves the built client from the same process as the game server when `client/dist` exists.
 
 ## Layout
 
@@ -45,7 +45,7 @@ npm start
 
 Rooms live in memory when you run the server locally. Restarting the server clears them. Empty rooms are removed after 30 minutes.
 
-The live site runs the same rules through a Netlify Function and stores rooms in Netlify Blobs, because a free Netlify project cannot keep a Socket.IO process running. Local `npm run dev` still uses Socket.IO.
+The live site runs the same rules through a Netlify Function and stores rooms in Netlify Blobs, because a free Netlify project cannot keep a Socket.IO process running. Local `pnpm run dev` still uses Socket.IO.
 
 ## License
 

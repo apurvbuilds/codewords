@@ -8,10 +8,10 @@
     "client"
   ],
   "scripts": {
-    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
-    "start": "npm run start -w server",
-    "test": "npm run test -w server"
+    "dev": "concurrently -n server,client -c blue,green \"pnpm --filter ./server run dev\" \"pnpm --filter ./client run dev\"",
+    "build": "pnpm --filter ./client run build",
+    "start": "pnpm --filter ./server run start",
+    "test": "pnpm --filter ./server run test"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
@@ -23,5 +23,6 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "packageManager": "pnpm@12.18.0"
 }
